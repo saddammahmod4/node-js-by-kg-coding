@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Header -->
+    <%- include('partials/nav') %>
+
+    <!-- Main Content -->
+    <main class="min-h-[calc(100vh-72px)] flex items-center justify-center px-4">
+
+        <div class="bg-white w-full max-w-md p-8 rounded-xl shadow-lg">
+
+            <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">
+                Register Your Home
+            </h1>
+
+            <p class="text-gray-500 text-center mb-8">
+                Share your home with Airbnb guests.
+            </p>
+
+            <!-- Add Home Form -->
+            <form action="/host/add-home" method="POST" class="space-y-5">
+
+                <div>
+                    <label for="houseName" class="block text-gray-700 font-medium mb-2">
+                        House Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="houseName"
+                        name="houseName"
+                        placeholder="Enter the name of your house"
+                        required
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-2 focus:ring-red-100"
+                    />
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition"
+                >
+                    Submit Home
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

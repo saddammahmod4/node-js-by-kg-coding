@@ -1,0 +1,66 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <%- include('partials/nav') %>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- Welcome Section -->
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">
+                Welcome to <span class="text-primary">Airbnb</span>
+            </h1>
+
+            <p class="text-gray-500 mt-4 text-lg">
+                Find your perfect place to stay.
+            </p>
+
+            <a href="/host/add-home"
+                class="inline-block bg-primary text-white px-8 py-3 rounded-lg mt-6 font-semibold hover:bg-red-700 transition">
+                Get Started
+            </a>
+        </section>
+
+        <!-- Registered Homes Section -->
+        <section>
+
+            <h2 class="text-3xl font-bold text-gray-800 text-center mb-10">
+                Here Are Our Registered Homes
+            </h2>
+
+            <!-- Homes Grid -->
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <% registeredHomes.forEach(function(home) { %>
+
+                    <li class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition">
+
+                        <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H8v6H4a1 1 0 01-1-1V10z">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-gray-800">
+                            <%= home.houseName %>
+                        </h3>
+
+                        <p class="text-gray-500 text-sm mt-2">
+                            Your perfect place to stay.
+                        </p>
+
+                    </li>
+
+                <% }); %>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
