@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Detect HTML files inside views folder */
+@source "../../views";
+
+/* Custom theme */
+@theme {
+    --color-primary: #ff385c;
+    --font-display: "Arial", sans-serif;
+}
