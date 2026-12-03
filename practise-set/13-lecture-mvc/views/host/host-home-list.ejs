@@ -1,0 +1,81 @@
+<%- include('../partials/head') %>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <%- include('../partials/nav') %>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- Welcome Section -->
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">
+                Hey Host! Here are your homes!
+            </h1>
+        </section>
+
+        <!-- Registered Homes Section -->
+        <section>
+
+            <!-- Homes Grid -->
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <% registeredHomes.forEach(function(home) { %>
+
+                    <li class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+
+                        <img
+                            src="<%= home.photoUrl %>"
+                            alt="<%= home.houseName %>"
+                            class="w-full h-52 object-cover"
+                        />
+
+                        <div class="p-6">
+
+                            <h3 class="text-xl font-semibold text-gray-800">
+                                <%= home.houseName %>
+                            </h3>
+
+                            <p class="text-gray-500 text-sm mt-2">
+                                <%= home.location %>
+                            </p>
+
+                            <p class="text-gray-600 mt-3 text-sm">
+                                <%= home.description %>
+                            </p>
+
+                            <div class="flex justify-between items-center mt-5">
+
+                                <p class="font-bold text-gray-800">
+                                    ₹<%= home.price %> <span class="text-gray-500 font-normal text-sm">/ night</span>
+                                </p>
+
+                                <p class="text-yellow-500 font-semibold">
+                                    ★ <%= home.rating %>
+                                </p>
+
+                            </div>
+
+                            <a href="/edit-home/<%= home.id %>"
+                                class="inline-block bg-blue-600 text-white px-5 py-2 rounded-lg mt-4 text-sm font-semibold hover:bg-blue-700 transition">
+                                Edit
+                            </a>
+
+                            <a href="/delete-home/<%= home.id %>"
+                                class="inline-block bg-red-600 text-white px-5 py-2 rounded-lg mt-4 text-sm font-semibold hover:bg-red-700 transition">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </li>
+
+                <% }); %>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
