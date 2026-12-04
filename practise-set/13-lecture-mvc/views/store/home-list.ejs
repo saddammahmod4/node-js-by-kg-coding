@@ -52,10 +52,19 @@
 
                             </div>
 
-                            <a href="/book-home/<%= home.id %>"
-                                class="inline-block bg-primary text-white px-5 py-2 rounded-lg mt-4 text-sm font-semibold hover:bg-red-700 transition">
-                                Book Now
-                            </a>
+                            <div class="flex items-center justify-between mt-4">
+
+                                <a href="/homes/<%= home.id %>"
+                                    class="inline-block border border-primary text-primary px-5 py-2 rounded-lg text-sm font-semibold hover:bg-primary hover:text-white transition">
+                                    Details
+                                </a>
+
+                                <a href="/book-home/<%= home.id %>"
+                                    class="inline-block bg-primary text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-red-700 transition">
+                                    Book Now
+                                </a>
+
+                            </div>
 
                         </div>
 

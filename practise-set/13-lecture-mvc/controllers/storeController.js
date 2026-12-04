@@ -20,6 +20,23 @@ exports.getHomes = (req, res, next) => {
     );
 }
 
+exports.getHomeDetails = (req, res, next) => {
+    const homeId = req.params.homeId;
+    console.log('homeId', homeId);
+    Home.findById(homeId, home => {
+        if (!home) {
+            console.log('Home not found', homeId);
+            res.redirect('/homes');
+        } else {
+            res.render('store/home-detail', {
+                home: home,
+                pageTitle: 'Home Detail',
+                currentPage: 'home'
+            })
+        }
+    })
+}
+
 exports.getFavouriteList = (req, res, next) => {
     Home.fetchAllHomes((registeredHomes) =>
         res.render('store/favourite-list', {
