@@ -1,3 +1,4 @@
+const Favourite = require("../models/favourite");
 const Home = require("../models/home");
 
 exports.getIndex = (req, res, next) => {
@@ -38,13 +39,25 @@ exports.getHomeDetails = (req, res, next) => {
 }
 
 exports.getFavouriteList = (req, res, next) => {
-    Home.fetchAllHomes((registeredHomes) =>
-        res.render('store/favourite-list', {
-            registeredHomes: registeredHomes,
-            pageTitle: 'My Favourite List',
-            currentPage: 'Favourites'
-        })
-    );
+    Favourite.getFavourites(favourite => {
+        Home.fetchAllHomes((registeredHomes) => {
+            const favouriteHomes = registeredHomes.filter(home => favourite.includes(home.id));
+            res.render('store/favourite-list', {
+                favouriteHomes: favouriteHomes,
+                pageTitle: 'My Favourite List',
+                currentPage: 'Favourites'
+            })
+        });
+    });
+}
+
+exports.postAddToFavourite = (req, res, next) => {
+    Favourite.addToFavourite(req.body.homeId, error => {
+        if (error) {
+            console.log('Error while marking favourite', error);
+        }
+        res.redirect("/favourites");
+    })
 }
 
 const bookings = [
