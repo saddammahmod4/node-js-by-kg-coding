@@ -1,0 +1,133 @@
+
+<%- include('../partials/head') %>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <%- include('../partials/nav') %>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <!-- Page Header -->
+        <section class="mb-10">
+            <h1 class="text-3xl font-bold text-gray-800">
+                My Bookings
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Manage your booked homes and upcoming stays.
+            </p>
+        </section>
+
+        <!-- Bookings Section -->
+        <section>
+
+            <% if (bookings && bookings.length > 0) { %>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <% bookings.forEach(function(booking) { %>
+
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+
+                            <!-- Home Image -->
+                            <img
+                                src="<%= booking.photoUrl %>"
+                                alt="<%= booking.houseName %>"
+                                class="w-full h-52 object-cover"
+                            />
+
+                            <div class="p-5">
+
+                                <!-- Home Name -->
+                                <h2 class="text-xl font-bold text-gray-800">
+                                    <%= booking.houseName %>
+                                </h2>
+
+                                <!-- Location -->
+                                <p class="text-gray-500 text-sm mt-2">
+                                    <%= booking.location %>
+                                </p>
+
+                                <!-- Booking Details -->
+                                <div class="border-t border-gray-200 mt-4 pt-4 space-y-3">
+
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-500">Check-in</span>
+                                        <span class="font-medium text-gray-800">
+                                            <%= booking.checkIn %>
+                                        </span>
+                                    </div>
+
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-500">Check-out</span>
+                                        <span class="font-medium text-gray-800">
+                                            <%= booking.checkOut %>
+                                        </span>
+                                    </div>
+
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-500">Guests</span>
+                                        <span class="font-medium text-gray-800">
+                                            <%= booking.guests %>
+                                        </span>
+                                    </div>
+
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-500">Total Price</span>
+                                        <span class="font-bold text-gray-800">
+                                            ₹<%= booking.totalPrice %>
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <!-- Booking Status -->
+                                <div class="flex justify-between items-center mt-5">
+
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                        <%= booking.status || 'Confirmed' %>
+                                    </span>
+
+                                    <span class="text-gray-400 text-xs">
+                                        Booking #<%= booking.id %>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <% }); %>
+
+                </div>
+
+            <% } else { %>
+
+                <!-- Empty Bookings -->
+                <div class="bg-white rounded-xl shadow-sm p-12 text-center">
+
+                    <div class="text-6xl mb-4">🏡</div>
+
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        No Bookings Yet!
+                    </h2>
+
+                    <p class="text-gray-500 mt-3">
+                        You haven't booked any homes yet. Explore our available homes.
+                    </p>
+
+                    <a href="/"
+                        class="inline-block bg-primary text-white px-6 py-3 rounded-lg mt-6 font-semibold hover:bg-red-700 transition">
+                        Explore Homes
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

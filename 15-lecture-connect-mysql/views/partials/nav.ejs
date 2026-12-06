@@ -1,0 +1,52 @@
+<!-- Header -->
+<header class="bg-white shadow-md">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="/" class="text-2xl font-bold text-primary">
+            Airbnb
+        </a>
+
+        <!-- Navigation Menu -->
+        <ul class="flex items-center gap-6">
+            <li>
+                <a href="/"
+                    class="<%= currentPage === 'index' ? 'text-primary font-semibold' : 'text-gray-700 font-medium hover:text-primary transition' %>">
+                    Airbnb
+                </a>
+            </li>
+
+            <li>
+                <a href="/homes" class="<%= currentPage === 'Homes' ? 'text-primary font-semibold' : 'text-gray-700 font-medium hover:text-primary transition' %>">
+                    Homes-List
+                </a>
+            </li>
+
+            <li>
+                <a href="/favourites" class="<%= currentPage === 'Favourites' ? 'text-primary font-semibold' : 'text-gray-700 font-medium hover:text-primary transition' %>">
+                    Favourites
+                </a>
+            </li>
+
+            <li>
+                <a href="/bookings" class="<%= currentPage === 'Bookings' ? 'text-primary font-semibold' : 'text-gray-700 font-medium hover:text-primary transition' %>">
+                    Bookings
+                </a>
+            </li>
+
+            <li>
+                <a href="/host/host-home-list" class="<%= currentPage === 'host-homes' ? 'text-primary font-semibold' : 'text-gray-700 font-medium hover:text-primary transition' %>">
+                    Host Homes
+                </a>
+            </li>
+
+            <li>
+                <a href="/host/add-home" class="<%= currentPage === 'add-home' ? 'text-primary font-semibold' : 'text-gray-700 font-medium hover:text-primary transition' %>">
+                    Add Home
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+</header>
