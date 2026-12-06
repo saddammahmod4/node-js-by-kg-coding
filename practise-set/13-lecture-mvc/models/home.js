@@ -47,7 +47,6 @@ module.exports = class Home {
     static deleteById(homeId, callback) {
         this.fetchAllHomes((homes) => {
             const updatedHomes = homes.filter(home => home.id !== homeId);
-            console.log('Updated Homes after deletion:', updatedHomes);
             fs.writeFile(filePath, JSON.stringify(updatedHomes), callback);
         });
     }
