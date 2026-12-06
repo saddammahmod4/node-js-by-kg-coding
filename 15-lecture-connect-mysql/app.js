@@ -11,14 +11,14 @@ const rootDir = require('./utils/pathUtil');
 const errorsController = require('./controllers/error');
 const db = require('./utils/databaseUtil');
 
-db.execute('SELECT * FROM homes')
-    .then(result => {
-        console.log('Database Connection Successful', result);
-        console.log('Database Connection Successful', result[0]);
-    })
-    .catch(err => {
-        console.log('Database Connection Failed', err);
-    });
+// db.execute('SELECT * FROM homes')
+//     .then(result => {
+//         console.log('Database Connection Successful', result);
+//         console.log('Database Connection Successful', result[0]);
+//     })
+//     .catch(err => {
+//         console.log('Database Connection Failed', err);
+//     });
 
 // app initialization
 const app = express();

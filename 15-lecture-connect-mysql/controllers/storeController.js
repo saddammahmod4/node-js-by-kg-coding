@@ -14,19 +14,22 @@ exports.getIndex = (req, res, next) => {
 }
 
 exports.getHomes = (req, res, next) => {
-    Home.fetchAllHomes((registeredHomes) =>
+    Home.fetchAllHomes().then(([registeredHomes]) => {
         res.render('store/home-list', {
             registeredHomes: registeredHomes,
             pageTitle: 'Homes List',
-            currentPage: 'Homes'
+            currentPage: 'homes'
         })
-    );
+    }).catch(err => {
+        console.log('Error while fetching homes', err);
+    });
 }
 
 exports.getHomeDetails = (req, res, next) => {
     const homeId = req.params.homeId;
     console.log('homeId', homeId);
-    Home.findById(homeId, home => {
+    Home.findById(homeId).then(([homes]) => {
+        const home = homes[0];
         if (!home) {
             console.log('Home not found', homeId);
             res.redirect('/homes');
@@ -42,13 +45,15 @@ exports.getHomeDetails = (req, res, next) => {
 
 exports.getFavouriteList = (req, res, next) => {
     Favourite.getFavourites(favourite => {
-        Home.fetchAllHomes((registeredHomes) => {
+        Home.fetchAllHomes().then(([registeredHomes]) => {
             const favouriteHomes = registeredHomes.filter(home => favourite.includes(home.id));
             res.render('store/favourite-list', {
                 favouriteHomes: favouriteHomes,
                 pageTitle: 'My Favourite List',
-                currentPage: 'Favourites'
+                currentPage: 'favourites'
             })
+        }).catch(err => {
+            console.log('Error while fetching homes', err);
         });
     });
 }
